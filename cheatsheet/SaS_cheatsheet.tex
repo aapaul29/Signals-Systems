@@ -1,6 +1,6 @@
 % Signals and Systems (ETH Zurich, HS26, Dr. A. Carron) -- exam cheat sheet
 % Format: A4 landscape, 4 columns, ETH-style section bars (after ZF strubma/bmicha).
-% Page 1 = front, page 2 = back. Theory only (no worked examples). Weeks 1-10 so far.
+% Page 1 = front, page 2 = back. Theory only (no worked examples). Weeks 1-12 so far.
 \RequirePackage{fix-cm}
 \documentclass[a4paper,landscape]{article}
 \usepackage[a4paper,landscape,margin=3mm,top=2.8mm,bottom=3mm]{geometry}
@@ -43,14 +43,14 @@
 \newcommand{\xm}{\ensuremath{\times}}
 \newcommand{\eqc}[1]{\par\vspace{0.2pt}\centerline{$#1$}\par\vspace{0.2pt}}
 
-\DeclareMathSizes{6.5}{6.5}{4.7}{3.8}
+\DeclareMathSizes{6.1}{6.1}{4.4}{3.6}
 \begin{document}
-\fontsize{6.5}{7.3}\selectfont\raggedright\setlength{\lineskip}{0.2pt}\setlength{\lineskiplimit}{0pt}
+\fontsize{6.1}{6.85}\selectfont\raggedright\setlength{\lineskip}{0.2pt}\setlength{\lineskiplimit}{0pt}
 \setlength{\abovedisplayskip}{0.6pt}\setlength{\belowdisplayskip}{0.6pt}
 \setlength{\abovedisplayshortskip}{0.3pt}\setlength{\belowdisplayshortskip}{0.3pt}
 \setlength{\jot}{0.2pt}
 \begin{multicols*}{4}
-{\fontsize{5.2}{5.8}\selectfont Signals \& Systems, ETH HS26 $\cdot$ W1--10 $\cdot$ $u$ input, $y$ output, $s[n]$ unit step, $h$ impulse response\par}
+{\fontsize{5.2}{5.8}\selectfont Signals \& Systems, ETH HS26 $\cdot$ W1--12 $\cdot$ $u$ input, $y$ output, $s[n]$ unit step, $h$ impulse response\par}
 
 % =====================================================================
 \sect{Math Toolbox}
@@ -178,18 +178,8 @@ $H=b_0z^{N-M}\frac{\prod(z-z_i)}{\prod(z-p_k)}$: zeros $\circ$ (numerator roots)
 One mode $p_k^n$ per pole, weights $c_k$ from the numerator. Conj.\ pair: $c p^n+\bar c\bar p^n=2|c|r^n\cos(\theta n{+}\angle c)$. Double pole: $(n{+}1)p^n$ (input at a pole: bounded if $|p|{<}1$). Settling to a constant $\ne$ stable (pole at 1).
 \sub{Stability \& Pole Placement}
 $\bx{\text{causal LTI stable}\iff\text{all poles }|p_k|<1}$; SS: all $|\lambda(A)|{<}1$ suffices. Zeros irrelevant; coefficients $\ne$ poles (a coefficient $>1$ says nothing). 2nd order $z^2{+}a_1z{+}a_0$ stable $\iff|a_0|{<}1,\,|a_1|{<}1{+}a_0$.
-$0{<}p{<}1$: smooth decay, never changes sign; $-1{<}p{<}0$: alternating decay; $re^{\pm j\theta}$, $r{<}1$: decaying oscillation; $|p|{=}1$: sustained (tone), $p{=}1$ constant persists (not BIBO); $|p|{>}1$: grows. Two real modes: fast one dies first. \textbf{Dominant mode} = largest $|p|$.\\
-\centerline{\begin{tikzpicture}[scale=0.72,font=\tiny]
-\fill[subblue] (0,0) circle (1);
-\draw[->,gray] (-1.45,0)--(1.85,0) node[right]{Re};\draw[->,gray] (0,-1.1)--(0,1.15) node[above]{Im};
-\draw[thick] (0,0) circle (1);
-\node[blue!60!black] at (-0.45,0.5) {stable};
-\foreach \x/\y/\l/\pos in {0.55/0/decay/below, -0.6/0/altern./below, 1.45/0/grows/below}{\node at (\x,\y){$\times$};\node[\pos,inner sep=1pt] at (\x,\y){\l};}
-\node at (0.45,0.45){$\times$};\node at (0.45,-0.45){$\times$};\node[right,inner sep=1pt] at (0.48,0.42){osc.\,$r^n\!\cos\theta n$};
-\node at (1,0){$\times$};\node[above right,inner sep=0.5pt] at (1.02,0.05){const};
-\node at (0.707,0.707){$\times$};\node[right,inner sep=1pt] at (0.75,0.78){tone ($r{=}1$)};
-\draw (0,0)--(0.45,0.45); \draw (0.25,0) arc (0:45:0.25); \node at (0.33,0.13){$\theta$};
-\end{tikzpicture}}
+$0{<}p{<}1$: smooth decay, never changes sign; $-1{<}p{<}0$: alternating decay; $re^{\pm j\theta}$, $r{<}1$: decaying oscillation; $|p|{=}1$: sustained (tone), $p{=}1$ constant persists (not BIBO); $|p|{>}1$: grows. \textbf{Dominant mode} = largest $|p|$ (dies last).
+
 $\bx{(z{-}re^{j\theta})(z{-}re^{-j\theta})=z^2{-}2r\cos\theta z{+}r^2}$ $\Rightarrow$ $y[n]=2r\cos\theta\,y[n{-}1]-r^2y[n{-}2]+u[n]$ (numerator $z^2$).
 Period $N_p$ samples: $\bx{\theta=2\pi/N_p}$; envelope $\to\varepsilon$ after $N$ samples: $\bx{r=\varepsilon^{1/N}}$; in Hz: $f=\theta f_s/2\pi$. Placement is in samples: changing $f_s$ for the same physical response changes $\theta$ and $r$ ($f_s/2$: $\theta\to2\theta$, $r\to r^2$). CT pole $\lambda$ $\leftrightarrow$ DT pole $e^{\lambda T_s}$.
 
@@ -198,7 +188,7 @@ Period $N_p$ samples: $\bx{\theta=2\pi/N_p}$; envelope $\to\varepsilon$ after $N
 $\Omega$ [rad/sample] = phase advance per sample; one cycle $=2\pi/\Omega$ samples; $\cos\Omega n=\mathrm{Re}\,e^{j\Omega n}$. \ $\bx{\Omega=\frac{2\pi f}{f_s}=\omega T_s,\ \ f=\frac{\Omega f_s}{2\pi}}$; $\frac{f}{f_s}$ = periods per sample. $\Omega$ alone has no Hz (needs $f_s$).\\
 $e^{j(\Omega+2\pi)n}=e^{j\Omega n}\Rightarrow$ every distinct frequency in $\bx{\Omega\in(-\pi,\pi]}$ (axis is a circle). $\Omega{=}0$ constant; $\Omega{=}\pi$: $(-1)^n$, fastest = \textbf{Nyquist frequency} $f_s/2$. \warn{Reduce $\Omega$ mod $2\pi$ into $(-\pi,\pi]$ before comparing speeds}; closest to $\pi$ is fastest.\\
 \textbf{Periodic} $\iff\bx{\Omega/2\pi=k/N\in\mathbb Q}$; period $N$ for $k/N$ irreducible (DT period is an integer, not $2\pi/\Omega$). Sum of periodic signals: period $=\mathrm{lcm}$ of periods.\\
-\textbf{Decomposition/spectrum:} $x[n]=\sum_iA_i\cos(\Omega_in{+}\phi_i)$, $A\cos(\Omega n{+}\phi)=\frac A2e^{j(\Omega n+\phi)}+\frac A2e^{-j(\Omega n+\phi)}$: two lines at $\pm\Omega_i$, magnitude $\frac{A_i}2$ each; constant $c$: one line at $0$ of height $|c|$; $A\cos\pi n$: one line at $\pi$ of height $|A|$ ($\pm\pi$ coincide). Spectra add (no averaging); magnitude spectrum hides phase (sign $=$ phase shift $\pi$).
+\textbf{Decomposition/spectrum:} $x[n]=\sum_iA_i\cos(\Omega_in{+}\phi_i)$, $A\cos(\Omega n{+}\phi)=\frac A2e^{j(\Omega n+\phi)}+\frac A2e^{-j(\Omega n+\phi)}$: two lines at $\pm\Omega_i$, magnitude $\frac{A_i}2$ each; constant $c$: one line at $0$ of height $|c|$; $A\cos\pi n$: one line at $\pi$ of height $|A|$ ($\pm\pi$ coincide).
 \sub{Aliasing, Folding, Nyquist}
 \textbf{Aliases}: $\bx{\pm f+kf_s,\ k\in\mathbb Z}$ give identical samples ($f{\pm}kf_s$ alone misses the mirror branch). Branch $f{+}kf_s$: same phase; branch $-f{+}kf_s$: opposite phase (sine $\to$ $-$sine).
 \textbf{Folding} (alias seen in $[0,\frac{f_s}2]$): (1) subtract multiples of $f_s$ into $(-\frac{f_s}2,\frac{f_s}2]$; (2) drop the sign. $\bx{f_a=|f-f_s\,\mathrm{round}(f/f_s)|}$. \warn{Fold with $f_s$, not $f_s/2$.} A frequency sweep is heard as a triangle:\\
@@ -211,38 +201,32 @@ $e^{j(\Omega+2\pi)n}=e^{j\Omega n}\Rightarrow$ every distinct frequency in $\bx{
 \node[right] at (4.5,0.65){$f,\,f_s{-}f,\,f_s{+}f,\,2f_s{-}f$};
 \end{tikzpicture}}
 \textbf{Nyquist:} samples determine the signal uniquely $\iff\bx{f_s>2f_{\max}}$ (strict: $\sin$ at exactly $f_s/2$ gives all-zero samples). Content above $f_s/2$ is \emph{not} removed: it folds onto genuine content as false tones; aliasing cannot be undone after sampling (a digital filter would also remove the genuine content there).
-\textbf{Anti-aliasing filter}: CT low-pass \emph{before} the sampler, cutoff $f_c\approx f_{\max}$ of interest; real filters roll off gradually $\Rightarrow$ place $f_s/2$ above the transition band (margin). Disturbances \emph{inside} the band (e.g.\ 50\,Hz hum below $f_c$) pass and are not aliased: need a separate filter; raising $f_s$ does not help them. Choosing $f_s$: $f_{\max}\to f_c\to f_s>2f_c$ + margin.
+\textbf{Anti-aliasing filter}: CT low-pass \emph{before} the sampler, cutoff $f_c\approx f_{\max}$ of interest; place $f_s/2$ above its transition band (margin). In-band disturbances (50\,Hz hum) pass: separate filter needed. Choosing $f_s$: $f_{\max}\to f_c\to f_s>2f_c$ + margin.
 
 % =====================================================================
 \sect{W7 \ DTFT \& Frequency Response}
 \eqc{\bx{X(\Omega):=X(z)\big|_{z=e^{j\Omega}}=\textstyle\sum_{n=-\infty}^{\infty}x[n]\,e^{-j\Omega n}}}
 DTFT = z-transform on the unit circle; frequency $\Omega$ = angle of the point $e^{j\Omega}$: $\Omega{=}0$ DC ($z{=}1$), $\frac\pi2$ ($z{=}j$), $\pi$ Nyquist ($z{=}{-}1$). Of a signal: \textbf{spectrum}; of $h$: \textbf{frequency response} $H(\Omega)$. Complex: $X(\Omega)=|X(\Omega)|e^{j\angle X(\Omega)}$ (magnitude, phase). Periodic in $\Omega$ with period $2\pi$.\\
-\textbf{Existence:} sum converges for every absolutely summable $x$ (every finite-length signal). Sinusoids/steps: not summable, DTFT only in a generalized sense. Causal rational $H$:
-\eqc{\bx{\text{unit circle}\subset\text{ROC}\iff\text{poles inside}\iff\text{stable}\iff\textstyle\sum|h|<\infty}} $\Rightarrow$ frequency response exists iff stable; unstable systems (poles on/outside circle, e.g.\ $s[n]$, $(-1)^n$, $2^ns[n]$) have none: evaluating $H(e^{j\Omega})$ there gives a number that describes nothing (one pole on the circle suffices). FIR $\Rightarrow$ always exists.\\
+\textbf{Existence:} for absolutely summable $x$ (all finite-length). Causal rational $H$:
+\eqc{\bx{\text{unit circle}\subset\text{ROC}\iff\text{poles inside}\iff\text{stable}\iff\textstyle\sum|h|<\infty}} $\Rightarrow$ freq.\ response exists iff stable (one pole on the circle suffices to lose it; evaluating there means nothing). FIR: always.\\
 \textbf{Real signals:} $\bx{X(-\Omega)=X(\Omega)^*}$: $|X|$ even, $\angle X$ odd $\Rightarrow$ plots over $[0,\pi]$ suffice (same for real $h$). \warn{Complex coefficients (e.g.\ $u[n]{+}j\,u[n{-}1]$): no symmetry, $|H|$ not even, plot over $(-\pi,\pi]$.}
 \textbf{Modulation:} $h_2[n]=(-1)^nh_1[n]\iff H_2(z)=H_1(-z)$, $H_2(\Omega)=H_1(\Omega{+}\pi)$, $|H_2(\Omega)|=|H_1(\pi{-}\Omega)|$: mirrored about $\frac\pi2$, low-pass $\leftrightarrow$ high-pass, poles/zeros $p\mapsto-p$.
 \sub{Computing \& Geometric Evaluation}
 At $z=e^{j\Omega}$ evaluate numerator and denominator (two complex numbers): $\bx{|H(\Omega)|=\frac{|\mathrm{num}|}{|\mathrm{den}|},\ \angle H(\Omega)=\angle\mathrm{num}-\angle\mathrm{den}}$. On a zero: $H{=}0$, phase undefined.
 \eqc{\bx{|H(\Omega)|=|b_0|\,\frac{\prod_i|e^{j\Omega}-z_i|}{\prod_k|e^{j\Omega}-p_k|}=|b_0|\frac{\prod\text{dist.\ to zeros}}{\prod\text{dist.\ to poles}}}}
 $\angle H(\Omega)=\angle b_0+\sum\angle(e^{j\Omega}{-}z_i)-\sum\angle(e^{j\Omega}{-}p_k)$. Poles/zeros at the origin: distance 1, affect phase only.
-\begin{itemize}
-\item \textbf{Zero on the unit circle} at angle $\theta$: $|H(\theta)|=0$ (notch, frequency removed).
-\item \textbf{Pole near the unit circle}: peak near its angle; closer $\Rightarrow$ higher and narrower.
-\item \textbf{Pole close to a zero}: distances nearly equal $\Rightarrow$ $|H|$ almost constant away from the pair.
-\item Near a pole large, on a zero vanishes; evaluation point moving away from the poles $\Rightarrow$ $|H|$ decreases.
-\item \textbf{Map from a measured response:} dip to $-\infty$\,dB at $\Omega_z$ $\Rightarrow$ zero on circle at $e^{\pm j\Omega_z}$; sharp peak at $\Omega_p$ $\Rightarrow$ pole pair near circle at $re^{\pm j\Omega_p}$; zero at $1$ kills DC, at $-1$ kills Nyquist. Real coefficients $\Rightarrow$ conjugate pairs. Ratios $|H(\Omega_1)|/|H(\Omega_2)|$ cancel the unknown gain $|b_0|$; a dB difference $d$ is a ratio $10^{d/20}$.
-\item 1st order $H=\frac{z}{z-a}=\frac1{1-ae^{-j\Omega}}$: $|H(0)|=\frac1{|1-a|}$, $|H(\pi)|=\frac1{|1+a|}$; $a{>}0$ low-pass, $a{<}0$ high-pass; $|H|^2=\frac1{1-2a\cos\Omega+a^2}$.
-\item Delay $z^{-k}$: $H=e^{-jk\Omega}$, $|H|=1$ (0\,dB), linear phase $-k\Omega$. First difference $1{-}z^{-1}$: $H=2\sin\frac\Omega2\,e^{j(\frac\pi2-\frac\Omega2)}$ (high-pass, $H(0){=}0$, linear phase). $1{+}z^{-1}$: $2\cos\frac\Omega2e^{-j\Omega/2}$ (low-pass, $H(\pi){=}0$). $\frac12(1{\pm}z^{-1})$ are complementary: sum $=1$ (identity), crossing at $\frac\pi2$ with $|H|=\frac1{\sqrt2}$.
-\item \textbf{Linear phase:} symmetric real FIR $h[k]=h[L{-}1{-}k]$: $H(\Omega)=e^{-j\Omega(L-1)/2}\cdot$(real) $\Rightarrow$ every frequency delayed by the same $\frac{L-1}2$ samples (no phase distortion).
-\end{itemize}
+\textbf{Zero on circle} at $\theta$: $|H(\theta)|{=}0$. \textbf{Pole near circle}: peak at its angle, closer $\Rightarrow$ higher, narrower. \textbf{Pole close to a zero}: $|H|\approx$ const away from the pair.
+\textbf{Map from a measured response:} dip to $-\infty$\,dB at $\Omega_z$ $\Rightarrow$ zero on circle at $e^{\pm j\Omega_z}$; sharp peak at $\Omega_p$ $\Rightarrow$ pole pair near circle at $re^{\pm j\Omega_p}$; zero at $1$ kills DC, at $-1$ kills Nyquist. Real coefficients $\Rightarrow$ conjugate pairs. Ratios $|H(\Omega_1)|/|H(\Omega_2)|$ cancel the unknown gain $|b_0|$; a dB difference $d$ is a ratio $10^{d/20}$.
+1st order $H=\frac{z}{z-a}=\frac1{1-ae^{-j\Omega}}$: $|H(0)|=\frac1{|1-a|}$, $|H(\pi)|=\frac1{|1+a|}$; $a{>}0$ low-pass, $a{<}0$ high-pass; $|H|^2=\frac1{1-2a\cos\Omega+a^2}$.
+Delay $z^{-k}$: $H=e^{-jk\Omega}$, $|H|=1$ (0\,dB), linear phase $-k\Omega$. First difference $1{-}z^{-1}$: $H=2\sin\frac\Omega2\,e^{j(\frac\pi2-\frac\Omega2)}$ (high-pass, $H(0){=}0$, linear phase). $1{+}z^{-1}$: $2\cos\frac\Omega2e^{-j\Omega/2}$ (low-pass, $H(\pi){=}0$). $\frac12(1{\pm}z^{-1})$ are complementary: sum $=1$ (identity), crossing at $\frac\pi2$ with $|H|=\frac1{\sqrt2}$.
 \sub{Bode Plot}
-Over $\Omega\in[0,\pi]$: magnitude $\bx{20\log_{10}|H(\Omega)|}$ [dB] and phase $\angle H(\Omega)$ [rad]. Compute $H$ at selected frequencies (geometrically or from the formula), convert, connect.
+Over $\Omega\in[0,\pi]$: magnitude $\bx{20\log_{10}|H(\Omega)|}$ [dB] and phase $\angle H(\Omega)$ [rad].
 $|H|\!:\ 10\to+20$, $2\to+6$, $\sqrt2\to+3$, $1\to0$, $0.707\to-3$, $0.5\to-6$, $0.1\to-20$, $0.01\to-40$, $0\to-\infty$\,dB; $|H|=10^{\text{dB}/20}$; every $-20$\,dB divides by 10; products of factors $\Rightarrow$ dB add.
 \sub{Response to Sinusoids}
 Stable LTI, $u[n]=e^{j\Omega_0n}$ for all $n$: $\bx{y[n]=H(\Omega_0)\,e^{j\Omega_0n}}$ (eigenfunction, one complex multiplication).
 Real $h$: \ $\bx{u=A\cos(\Omega_0n{+}\phi)\Rightarrow y=A\,|H(\Omega_0)|\cos(\Omega_0n{+}\phi{+}\angle H(\Omega_0))}$:
-same frequency, amplitude scaled by $|H(\Omega_0)|$ (${>}1$ amplified, ${<}1$ attenuated, $0$ removed), phase shifted by $\angle H(\Omega_0)$ (negative phase = delay of $-\angle H(\Omega_0)/\Omega_0$ samples). Derivation: $\cos=\frac12(e^{j\Omega_0n}{+}e^{-j\Omega_0n})$ and $H(-\Omega_0)=H(\Omega_0)^*$ (needs real $h$). Sums of sinusoids: apply per component (superposition). Constant input $c$: $y=cH(0)$.
-\textbf{Steady state vs.\ transient:} for $u=\cos(\Omega_0n)s[n]$ (switched on at $n{=}0$) and a stable system: $y[n]\to|H(\Omega_0)|\cos(\Omega_0n{+}\angle H(\Omega_0))$ as $n\to\infty$; the difference (transient) consists of the decaying modes $p_k^n$: $y[n]=\underbrace{\textstyle\sum c_kp_k^n}_{\text{transient}}+\underbrace{|H(\Omega_0)|\cos(\Omega_0n{+}\angle H(\Omega_0))}_{\text{steady state}}$, $c_k$ from initial values. Formula exact only if input applied for all $n$.
+same frequency, amplitude scaled by $|H(\Omega_0)|$ (${>}1$ amplified, ${<}1$ attenuated, $0$ removed), phase shifted by $\angle H(\Omega_0)$ (negative phase = delay of $-\angle H(\Omega_0)/\Omega_0$ samples). (uses $H(-\Omega)=H(\Omega)^*$, real $h$). Sums of sinusoids: apply per component (superposition). Constant input $c$: $y=cH(0)$.
+\textbf{Steady state vs.\ transient:} for $u=\cos(\Omega_0n)s[n]$ (switched on at $n{=}0$) and a stable system: $y[n]=\underbrace{\textstyle\sum c_kp_k^n}_{\text{transient}}+\underbrace{|H(\Omega_0)|\cos(\Omega_0n{+}\angle H(\Omega_0))}_{\text{steady state}}$, $c_k$ from initial values. Formula exact only if input applied for all $n$.
 A system that creates new frequencies (harmonics, distortion) is \emph{not} LTI; LTI systems only scale and shift each frequency.
 
 % =====================================================================
@@ -251,20 +235,14 @@ A system that creates new frequencies (harmonics, distortion) is \emph{not} LTI;
 \sub{Discrete Fourier Series (DFS)}
 \eqc{\bx{x[n]=\frac1N\sum_{k=0}^{N-1}X[k]\,e^{jk\Omega_0n},\quad X[k]=\sum_{n=0}^{N-1}x[n]\,e^{-jk\Omega_0n}}}
 Exact and invertible ($N$ samples $\leftrightarrow$ $N$ coefficients). \warn{$\frac1N$ sits in the synthesis.} Weight of harmonic $k$ is $X[k]/N$; $X[k]$ is periodic in $k$ with period $N$.
-\textbf{Orthogonality:} $\frac1N\sum_{n=0}^{N-1}e^{j(r-k)\Omega_0n}=1$ if $r{=}k$, else $0$ (derivation: multiply by $e^{-jk\Omega_0n}$, sum over a period).
+\textbf{Orthogonality:} $\frac1N\sum_{n=0}^{N-1}e^{j(r-k)\Omega_0n}=1$ if $r{=}k$, else $0$.
 $X[0]=\sum_nx[n]=N\cdot$mean. \textbf{Real $x$:} $\bx{X[N{-}k]=X[k]^*}$ (same magnitude, opposite phase); a real cosine at $k\Omega_0$ needs bins $k$ \emph{and} $N{-}k$, amplitude $2|X[k]|/N$.
 Standard DFS: one impulse per period $\Rightarrow X[k]=1\ \forall k$ (all harmonics equally); constant $c\Rightarrow X[0]=Nc$, rest $0$; $e^{jm\Omega_0n}\Rightarrow X[m]=N$; $A\cos(m\Omega_0n{+}\phi)\Rightarrow X[m]=\frac{AN}2e^{j\phi}$, $X[N{-}m]=\frac{AN}2e^{-j\phi}$, rest $0$ ($A\sin(m\Omega_0n)$: $X[m]=-j\frac{AN}2$). \textbf{Nyquist} $A\cos(\pi n)=A(-1)^n$: single bin $\frac N2$ (its own mirror), $X[\frac N2]=AN$.
 \sub{Discrete Fourier Transform (DFT)}
 Finite-length $x[0],..,x[N{-}1]$ (in general not periodic) $\to$ \textbf{periodic extension} $x_e[n]=x[n\bmod N]$ $\to$ DFS. Same formulas:
 \eqc{\bx{X[k]=\sum_{n=0}^{N-1}x[n]e^{-j2\pi kn/N},\ \ x[n]=\frac1N\sum_{k=0}^{N-1}X[k]e^{j2\pi kn/N}}}
 $k,n=0,..,N{-}1$. \textbf{Bin} $k$ = index of $X[k]$, at frequency $\Omega_k=2\pi k/N$. $X[k]$ measures how much of harmonic $k$ the signal contains (compares $x$ with $e^{j2\pi kn/N}$). $N$ samples in, $N$ complex numbers out.
-\textbf{DFT samples the DTFT} ($x$ taken as zero outside $0..N{-}1$): $\bx{X[k]=X(\Omega)\big|_{\Omega=2\pi k/N}}$: $N$ equally spaced points of the unit circle on $[0,2\pi)$ (not $[0,\pi]$; bin index $\ne\Omega$).\\
-\begin{tabular}{@{}lll@{}}\toprule
-&DTFT $X(\Omega)$&DFT $X[k]$\\\midrule
-output & function of $\Omega\in[0,2\pi)$ & $N$ numbers, $k{=}0..N{-}1$\\
-outside $0..N{-}1$ & $x[n]=0$ & periodic extension\\
-relation & \multicolumn{2}{l}{$X[k]=X(2\pi k/N)$; both invertible}\\\bottomrule
-\end{tabular}\\
+\textbf{DFT samples the DTFT} ($x$ taken as zero outside $0..N{-}1$): $\bx{X[k]=X(\Omega)\big|_{\Omega=2\pi k/N}}$: $N$ equally spaced points of the unit circle on $[0,2\pi)$ (not $[0,\pi]$; bin index $\ne\Omega$). DTFT: function of $\Omega$, $x{=}0$ outside; DFT: $N$ numbers, periodic extension.
 \textbf{Properties} (real $x$, indices mod $N$): $X[0]$ and $X[\frac N2]=\sum_n(-1)^nx[n]$ are real; \textbf{Parseval} $\bx{\sum_n|x[n]|^2=\frac1N\sum_k|X[k]|^2}$; $(-1)^nx[n]\leftrightarrow X[k{-}\frac N2]$ (spectrum shifted by half, low $\leftrightarrow$ high); circular reversal $x[(-n)\bmod N]\leftrightarrow X[k]^*$ (same magnitude, phase negated); circular shift by $m$ $\leftrightarrow$ $e^{-j2\pi km/N}X[k]$ (magnitude unchanged). Pulse of $L$ ones: zeros where $e^{-j2\pi kL/N}=1$, $k\ne0$.
 \sub{Reading a DFT in Hertz}
 Duration $T=N/f_s$. \ $\bx{\Omega_k=\frac{2\pi k}N,\ \ f_k=\frac{kf_s}N,\ \ \Delta f=\frac{f_s}N=\frac1T}$; frequency $f$ sits at $k=fN/f_s$.
@@ -275,19 +253,19 @@ bins $1..\frac N2{-}1$ & $f_k=kf_s/N$\\
 bin $\frac N2$ ($N$ even) & Nyquist $f_s/2$\\
 bins $\frac N2{+}1..N{-}1$ & negative frequencies; mirror $X[N{-}k]=X[k]^*$
 \end{tabularx}
-DFT lives on $[0,2\pi)$, DTFT is usually drawn on $[-\pi,\pi)$: $[\pi,2\pi)$ holds the negative frequencies. A cosine at $f$ appears at bins $k$ and $N{-}k$ ($\pm f$). Periodic signal with fundamental $f_0$: lines only at the bins of $f_0,2f_0,3f_0,\dots$ (non-sinusoidal shape $\Rightarrow$ harmonics); bin of a component $k=fT$ = number of periods it completes in the record; rate per minute $=60f$. \warn{The largest peak need not be the fundamental (or rhythm), and $k{=}0$ is the mean, not an oscillation.}
+DFT on $[0,2\pi)$: $[\pi,2\pi)$ = negative freq. A cosine at $f$ appears at bins $k$ and $N{-}k$ ($\pm f$). Periodic signal with fundamental $f_0$: lines only at the bins of $f_0,2f_0,3f_0,\dots$ (non-sinusoidal shape $\Rightarrow$ harmonics); bin of a component $k=fT$ = number of periods it completes in the record; rate per minute $=60f$. \warn{The largest peak need not be the fundamental (or rhythm), and $k{=}0$ is the mean, not an oscillation.}
 \textbf{Resolution:} two frequencies $\delta f$ apart are separated only if $\Delta f=\frac1T$ is small enough (clean: both on bins with an empty bin between, $\delta f\ge2\Delta f$); both on bins iff $f_1T$, $f_2T$ integers. Higher $f_s$ with same $T$ does \emph{not} refine $\Delta f$. \textbf{Zero-padding} (append zeros): samples the DTFT more densely (better peak location), but no new resolution (still $1/T$ of the real data).
 \sub{Spectral Leakage}
-$N$ samples hold a \textbf{whole number of periods} ($k=fN/f_s$ integer, frequency on a bin): single peak (cosine: two mirrored peaks), all other bins $0$. Otherwise the frequency lies \emph{between} bins, the periodic extension is no longer the original sinusoid $\Rightarrow$ magnitude spreads over \emph{all} bins: \textbf{spectral leakage}. Peak lower, largest bins next to the true frequency, neighbouring bins $\ne0$. Only the number of periods in the record matters (changing $N$ or $f$ has the same effect). Avoid by choosing $T$ with $f\,T$ an integer.
+$N$ samples hold a \textbf{whole number of periods} ($k=fN/f_s$ integer, frequency on a bin): single peak (cosine: two mirrored peaks), all other bins $0$. Otherwise the frequency lies \emph{between} bins, the periodic extension is no longer the original sinusoid $\Rightarrow$ magnitude spreads over \emph{all} bins: \textbf{spectral leakage}. Peak lower, largest bins next to the true $f$. Only the number of periods in the record matters. Avoid: $fT$ integer.
 \sub{Fast Fourier Transform (FFT)}
-FFT = an \emph{algorithm} computing \emph{exactly} the DFT (not an approximation, not the DTFT; complex output, magnitude and phase). Cost $\bx{N\log_2N}$ vs.\ $N^2$ direct. Idea ($N=2^p$): split into even samples ($E[k]$) and odd samples ($O[k]$), each an $\frac N2$-point DFT; the odd half is delayed by one sample (factor $W^k=e^{-j2\pi k/N}$):
+FFT = \emph{algorithm} computing \emph{exactly} the DFT (not an approximation). Cost $\bx{N\log_2N}$ vs.\ $N^2$ direct. Idea ($N=2^p$): split into even samples ($E[k]$) and odd samples ($O[k]$), each an $\frac N2$-point DFT; the odd half is delayed by one sample (factor $W^k=e^{-j2\pi k/N}$):
 \eqc{\bx{X[k]=E[k]+W^kO[k]},\ \ \bx{X[k{+}\tfrac N2]=E[k]-W^kO[k]}}
 for $k=0,..,\frac N2{-}1$.
 Recursively down to single samples (DFT of one sample is the sample itself; 2-point: $\{a,b\}\to\{a{+}b,a{-}b\}$): $\log_2N$ levels of $\sim N$ operations.
 
 % =====================================================================
 \sect{W9 \ STFT \& Spectrogram}
-\textbf{Limitation of one DFT:} $|X[k]|$ of the whole record shows \emph{which} frequencies are present, not \emph{when} (timing hidden in the phase): same lines for a chord or the notes in sequence, ascending or descending order (short events: lower, wider lines). A frequency that changes over time is smeared $\Rightarrow$ add a time axis.
+\textbf{Limitation of one DFT:} $|X[k]|$ shows \emph{which} frequencies, not \emph{when} (timing hidden in phase): chord = notes in sequence; changing frequency smeared $\Rightarrow$ add a time axis.
 \sub{Short-Time Fourier Transform}
 Split $x$ into windows of $N_w$ samples; window $m=0,1,2,..$ starts at sample $mH$ ($H$ = hop). STFT = DFT of each window:
 \eqc{\bx{X_m[k]=\textstyle\sum_{n=0}^{N_w-1}x[mH+n]\,e^{-j2\pi kn/N_w}},\ k=0,..,N_w{-}1}
@@ -311,14 +289,14 @@ vertical stripe & impulse/click: one instant, all frequencies (short window)\\
 moving bands + pauses & speech (short window)\\
 constant line at 50\,Hz & power-grid interference
 \end{tabularx}
-\textbf{Procedure:} (1) compute $\Delta t$, $\Delta f$; (2) identify shapes (lines, stripes, diagonals); (3) group lines that start, stop and move \emph{together}: one source; (4) equally spaced group = harmonic stack, $f_0$ = spacing (not the lowest single line; a line can be harmonic of one note and fundamental of another); (5) a line that follows no group (e.g.\ constant 50\,Hz while others move) is another source, even if the others are multiples of it.
+\textbf{Procedure:} (1) $\Delta t$, $\Delta f$; (2) shapes; (3) lines that start, stop, move \emph{together} = one source; (4) equally spaced group: $f_0$ = spacing; (5) a line following no group (e.g.\ constant 50\,Hz) is another source.
 \textbf{Hop \& overlap:} $H<N_w$: each sample lies in $N_w/H$ windows (an impulse lights $N_w/H$ uniformly bright columns); $f_s/H$ DFTs per second; more columns = more computation, \emph{no} better resolution. A column describes an \emph{interval} of $N_w/f_s$ (real-time reading: the last $N_w/f_s$, on avg.\ $N_w/2f_s$ in the past), not an instant. Delay $x[n{-}n_0]$: image shifts right by $n_0/f_s$ (magnitude same).
 \textbf{Window choice from signal change:} sweep rate $r$ [Hz/s]: line width $\approx\Delta f+r\Delta t$, minimal at $\Delta t=1/\sqrt r$ (width $2\sqrt r$). Value may change by at most tolerance within one window. AM tone $(1{+}\cos2\pi f_mt)\cos2\pi f_0t$ = lines $f_0,f_0\pm f_m$: resolved only if $\Delta t\ge1/f_m$.
 \textbf{Hann taper} $w[n]=\frac12(1-\cos\frac{2\pi n}{N_w})$: much lower leakage (weak tones visible) but wider main lobe (3 bins instead of 1). Sweep above $f_s/2$ is reflected (folds) back down. $f$[Hz]$\cdot60$ = bpm.
-\textbf{Song identification} (Shazam): fingerprint = strongest local peaks of the spectrogram; robust to noise.
+
 
 \sect{W10 \ Filter Specification}
-\textbf{Steps:} (1) components \& their bands (from spectrum/spectrogram); (2) keep (passband) or remove (stopband); (3) shape: LP, HP, BP, BS, notch, or several in series; (4) band edges: passbands around kept, stopbands around removed components, transition bands in the gaps; (5) tolerances $\delta_p,\delta_s$; (6) phase (linear?) \& admissible delay; (7) convert $\Omega=2\pi f/f_s$.
+\textbf{Steps:} (1) components \& bands; (2) keep/remove; (3) shape (LP, HP, BP, BS, notch, or series); (4) band edges, transition bands in the gaps; (5) tolerances $\delta_p,\delta_s$; (6) phase (linear?) \& admissible delay; (7) convert $\Omega=2\pi f/f_s$.
 \warn{Broadband noise inside the passband (and partly in transition bands) always remains: no filter separates it from the signal at the same frequency.}
 \sub{Ideal Filters}
 $|H|=1$ on passbands, $0$ on stopbands. Ideal LP, cutoff $\Omega_c$ (inverse DTFT):
@@ -334,7 +312,7 @@ Place edges: $\Omega_p\ge$ highest kept component, $\Omega_s\le$ lowest removed 
 \textbf{Checking a filter:} check \emph{every} line (passband, stopband, phase, delay); evaluate $|H|$ over the whole band, \warn{not only at edges} ($|H|$ need not be monotonic: zeros, ripples).
 \sub{Phase \& Latency}
 $\cos\Omega n\mapsto|H|\cos(\Omega(n-d(\Omega)))$, \textbf{phase delay} \bx{d(\Omega)=-\angle H(\Omega)/\Omega} samples.
-\textbf{Linear phase} $\angle H=-\Omega d$: all frequencies delayed by the same $d$ $\Rightarrow$ shape kept, $y[n]=u[n{-}d]$ (if $|H|\approx1$). $H=e^{-j\Omega d}$: pure delay, $\tau=d/f_s$ s, $\angle H=-2\pi f\tau$. Nonlinear phase: components delayed differently $\Rightarrow$ shape distorted (even all-pass $|H|=1$). Symmetric FIR $h[k]=h[N{-}1{-}k]$: linear phase, $d=\frac{N-1}2$.
+\textbf{Linear phase} $\angle H=-\Omega d$: all frequencies delayed by the same $d$ $\Rightarrow$ shape kept, $y[n]=u[n{-}d]$ (if $|H|\approx1$). $H=e^{-j\Omega d}$: pure delay, $\tau=d/f_s$ s, $\angle H=-2\pi f\tau$. Nonlinear phase: components delayed differently $\Rightarrow$ shape distorted (even all-pass $|H|=1$).
 \textbf{Delay budget:} $d\le T_{\max}f_s$; applies to the whole chain.
 \textbf{Zero phase} ($H$ real $\ge0$, $d=0$) needs $h[k]=h[-k]$: non-causal. A real-time (causal) filter other than a pure gain \emph{always} delays.
 \begin{tabularx}{\linewidth}{@{}lY@{}}
@@ -346,6 +324,62 @@ offline & stored signal, non-causal allowed, zero phase $d=0$
 real $\ge0$: zero phase, no delay, $g$ even; magnitude squared $\Rightarrow$ tolerances $(1\pm\delta_p)^2$, $\delta_s^2$ (specs are for one pass). Output symmetric about a step.
 \sub{Beyond LTI: Median Filter}
 $y[n]=\mathrm{median}\{u[n{-}1],u[n],u[n{+}1]\}$: removes isolated outliers (average only spreads them: $\{2,50,2\}\to$ avg 18, median 2). Time-invariant, homogeneous, \emph{not additive} $\Rightarrow$ not LTI: no $h$, no $H(\Omega)$; can create new frequencies.
-\textbf{Design methods:} FIR: moving average, truncated ideal response (W11); IIR: pole-zero placement, analog prototype + bilinear transform (W12).
+
+\sect{W11 \ FIR Filter Design}
+\eqc{\bx{y[n]=\textstyle\sum_{k=0}^{N-1}b_ku[n{-}k],\ h[k]=b_k,\ H(\Omega)=\sum_{k=0}^{N-1}h[k]e^{-j\Omega k}}}
+Taps = impulse response; $\sum|h|$ finite $\Rightarrow$ \textbf{always BIBO stable} (any tap size/sign; no feedback). All poles at $z=0$. Finite memory: step response reaches $H(0)=\sum h$ after $N{-}1$ samples. $H(0)=\sum_kh[k]$, $H(\pi)=\sum_k(-1)^kh[k]$.
+\sub{Moving Average}
+$b_k=\frac1N$: \bx{H(\Omega)=\frac1N\frac{1-e^{-j\Omega N}}{1-e^{-j\Omega}}=\frac{\sin(N\Omega/2)}{N\sin(\Omega/2)}e^{-j\Omega\frac{N-1}2}}
+\textbf{Zeros} at \bx{\Omega=\frac{2\pi k}N,\ f=\frac{kf_s}N,\ k=1..N{-}1} (window holds whole periods $\to$ average 0); $H(0)=1$. Removes a disturbance with period $N$ samples (+ its harmonics), e.g.\ $N=f_s/50$ kills 50\,Hz hum. Slow roll-off (first zero at $f_s/N$): lowers \& widens sharp peaks. Use for slow signals. Linear phase, $d=\frac{N-1}2$. Periodic pattern of exactly $N$ samples $\to$ output = its mean (const.). Two MA in series: $h$ convolve (triangle, e.g.\ $\frac1{16}\{1,2,3,4,3,2,1\}$), $|H|=|H_N|^2$, double zeros, lower sidelobes, flatter near 0. Recursive form $y[n]=y[n{-}1]+\frac1N(u[n]-u[n{-}N])$: still FIR (pole $z{=}1$ cancelled by zero), but rounding errors accumulate.
+\sub{Design by Truncation (window method)}
+(1) ideal $h_d[n]$ of the shape; (2) length \bx{N=2M{+}1\approx0.9f_s/\Delta f} ($\Delta f$: gain 0.9$\to$0.1); (3) keep $|n|\le M$; (4) delay: \bx{h[k]=h_d[k-M]}, $k=0..N{-}1$ (causal, delay $M$); (5) check every spec line.
+\begin{tabularx}{\linewidth}{@{}lY@{}}
+LP $|\Omega|{<}\Omega_c$ & $h_{LP,\Omega_c}[n]=\frac{\sin\Omega_cn}{\pi n}$, $h[0]=\frac{\Omega_c}\pi$\\
+HP $|\Omega|{>}\Omega_1$ & $\delta[n]-h_{LP,\Omega_1}[n]$ \ (DTFT of $\delta$ = 1)\\
+BP $\Omega_1{<}|\Omega|{<}\Omega_2$ & $h_{LP,\Omega_2}[n]-h_{LP,\Omega_1}[n]$\\
+BS & $\delta[n]-h_{BP}[n]$
+\end{tabularx}
+\textbf{Transition width} $\Delta f\approx0.9f_s/N$ ($\Delta\Omega=2\pi\Delta f/f_s$): doubling $N$ halves it; raising $f_s$ (same $N$) widens it in Hz. Transition centred on $f_c$: $|H|\approx0.9$ / $0.1$ at $f_c\mp0.45f_s/N$ $\Rightarrow$ put $f_c$ in the \emph{middle} of the gap; the \emph{narrowest} gap sets $N$. \textbf{Gibbs:} overshoot $\approx9\%$ of the jump (7--11\%) \emph{for every} $N$, at $f_c\mp f_s/N$ ($|H|\approx1.09$ / $0.09$) $\Rightarrow$ fails tol.\ ${<}9\%$; large $N$ moves it into the transition band (band edges then see smaller ripple). Truncation error decays only $\sim1/N$ ($h_d\sim1/n$). Use odd $N$; zero end taps (e.g.\ $h_d[\pm2]{=}0$ for $\Omega_c{=}\frac\pi2$) only add delay. \textbf{Taper} (e.g.\ Hann $w[n]=\frac12(1+\cos\frac{\pi n}{M+1})$, $h=w\,h_d$): overshoot $\to\approx0.7\%$, but transition $\approx2\times$ wider.
+\sub{Linear Phase \& Delay}
+Symmetric $h[k]=h[N{-}1{-}k]$: \bx{H(\Omega)=A(\Omega)e^{-j\Omega\frac{N-1}2}}, $A$ real (sign flips: $\pi$ jumps) $\Rightarrow$ delay \bx{\frac{N-1}2\text{ samples}=\frac{N-1}{2f_s}\text{ s}}, no phase distortion. Antisymmetric $h[k]=-h[N{-}1{-}k]$: same delay $+$ const.\ $\frac\pi2$. E.g.\ $\{a,b,a\}$: $H=e^{-j\Omega}(b+2a\cos\Omega)$. Truncated $h_d$ is even $\Rightarrow$ symmetric after delay.
+\begin{tabularx}{\linewidth}{@{}llY@{}}
+sym., $N$ odd & $\{1,3,1\}$ & no forced zero: any shape\\
+sym., $N$ even & $\{1,2,2,1\}$ & zero at $\pi$: no HP\\
+antisym., $N$ odd & $\{1,0,{-}1\}$ & zeros at $0,\pi$: BP only\\
+antisym., $N$ even & $\{1,{-}1\}$ & zero at $0$: no LP
+\end{tabularx}
+\eqc{\bx{\tau\,\Delta f\approx0.45}\ (\tau=\tfrac{N-1}{2f_s}):\text{ narrow transition}\Rightarrow\text{long delay}}
+$\tau\approx0.45/\Delta f$ is independent of $f_s$ (lower $f_s$, splitting into a cascade or a faster CPU do not reduce it). Same $|H|$ without symmetry (big taps first) can respond earlier, but distorts. Real time: causal, $\tau\le$ latency. Offline: centred taps $n=-M..M$ (no delay): zero phase, needs $u[n{+}1..n{+}M]$ (same number of samples; first/last $M$ outputs need data outside the record; blockwise during recording: latency $M$ again).
+\textbf{Differentiators} ($H(0)=0$; ideal $j\Omega/T$): central $\frac{u[n]-u[n-2]}{2T}$: $H=\frac jTe^{-j\Omega}\sin\Omega$ (antisym.\ odd: zeros at $0,\pi$ $\Rightarrow$ suppresses noise near $f_s/2$; delay 1; amplitude factor $\frac{\sin\Omega_0}{\Omega_0}$). Backward $\frac{u[n]-u[n-1]}T$: $|H|=\frac2T|\sin\frac\Omega2|$, delay $\frac12$, amplifies HF noise.
+Else IIR (W12): fewer coeff., shorter delay, no linear phase.
+
+\sect{W12 \ IIR Filter Design}
+Pole $p\ne0$ $\Rightarrow$ term $p^n$ in $h[n]$: infinite length. Stability: judge \emph{poles}, not coefficients (pair: $r^2=a_2$, last denominator coeff.). Causal IIR: \warn{never linear phase} (offline fwd--bwd: zero phase). Far fewer coeff.\ (order $n$: $2n{+}1$) and shorter delay than FIR.
+\sub{Pole-Zero Placement}
+\textbf{Notch} at $\Omega_0$: zeros $e^{\pm j\Omega_0}$, poles $re^{\pm j\Omega_0}$:
+\eqc{\bx{H(z)=\frac{1-2\cos\Omega_0z^{-1}+z^{-2}}{1-2r\cos\Omega_0z^{-1}+r^2z^{-2}}}}
+\textbf{Radius $r$ sets:} stability ($r{<}1$); width $\approx(1{-}r)f_s/\pi$ Hz ($-3$\,dB at $\Omega_0\pm(1{-}r)$); settling to 1\%: $\frac{\ln0.01}{\ln r}\approx\frac{4.61}{1-r}$ samples. \bx{\text{width[Hz]}\cdot\text{settling[s]}\approx1.5}: narrow $\Rightarrow$ slow ringing.
+\textbf{Resonator} (BP): poles $re^{\pm j\Omega_0}$, zeros $z{=}\pm1$: $H=b_0\frac{1-z^{-2}}{1-2r\cos\Omega_0z^{-1}+r^2z^{-2}}$, $|H(\Omega_0)|\approx\frac{b_0}{1-r}$ ($b_0{=}1{-}r$ for gain 1); at $\Omega_0{+}\delta$: rel.\ $\frac{1-r}{\sqrt{(1-r)^2+\delta^2}}$.
+\textbf{Equalizer band} (gain $G$ at $\Omega_0$): zeros $r_ze^{\pm j\Omega_0}$, poles $r_pe^{\pm j\Omega_0}$, $G\approx\frac{1-r_z}{1-r_p}$, $r_z=1-G(1{-}r_p)$: change $G$ by moving zeros only. Boost: pole nearer circle; cut: zero nearer; width from the element nearest the circle. Stable for every $G$ (zeros irrelevant); $G{=}0$: notch. Sections in series: $|H|$ multiply.
+\sub{Butterworth Low-Pass (CT)}
+\eqc{\bx{|H(j\omega)|^2=\frac1{1+(\omega/\omega_c)^{2n}}}}
+Maximally flat, no ripple, $|H(j\omega_c)|=\frac1{\sqrt2}$ ($-3$\,dB) for every $n$; $-20n$\,dB/decade (at $10\omega_c$: $-20n$\,dB); nonlinear phase ($-n\frac\pi4$ at $\omega_c$, $\to-n\frac\pi2$). $H(s)H(-s)=\frac1{1+(-s^2/\omega_c^2)^n}$ (= $|H|^2$ on $s{=}j\omega$): $2n$ poles on $|s|=\omega_c$, spaced $\frac\pi n$; $H(s)$ takes the $n$ in the LHP:
+\eqc{\bx{s_k=\omega_ce^{j(2k+n-1)\pi/(2n)},\ k=1..n,\ H(s)=\tfrac{\omega_c^n}{\prod(s-s_k)}}}
+$n{=}1$: $\frac1{s+1}$; $n{=}2$: $\frac1{s^2+\sqrt2s+1}$ (for $\omega_c{=}1$). \textbf{Order} (smallest integer):
+\eqc{\bx{n\ge\frac{\ln(1/\delta^2-1)}{2\ln(\omega_{stop}/\omega_c)}},\ n\ge\frac{\ln\frac{1/\delta_s^2-1}{1/\delta_p^2-1}}{2\ln(\omega_s/\omega_p)}}
+(right: $|H|{\ge}\delta_p$ at $\omega_p$, $|H|{\le}\delta_s$ at $\omega_s$.)
+\textbf{Shapes} from LP with cutoff 1: LP $s\to\frac s{\omega_c}$; HP $s\to\frac{\omega_c}s$; BP $s\to\frac{s^2+\omega_0\omega_1}{(\omega_1-\omega_0)s}$; BS $s\to\frac{(\omega_1-\omega_0)s}{s^2+\omega_0\omega_1}$. BP/BS: double order; BP $|H|{=}1$ at $\sqrt{\omega_0\omega_1}$ (geometric mean; symmetric on log axis), $\frac1{\sqrt2}$ at $\omega_0,\omega_1$.
+\sub{Bilinear Transform (Tustin)}
+$z=e^{sT_s}=\frac{e^{sT_s/2}}{e^{-sT_s/2}}\approx\frac{1+sT_s/2}{1-sT_s/2}$ \ $\Leftrightarrow$ \bx{s=\frac2{T_s}\frac{z-1}{z+1}} (= trapezoidal rule for $\frac1s$).
+LHP $\to$ inside unit circle: \textbf{stable for every $T_s$}; $j\omega$-axis $\to$ unit circle ($\omega{=}0\to z{=}1$, $\frac2{T_s}\to j$, $\infty\to-1$); order unchanged; zeros at $s{=}\infty$ $\to$ $z{=}-1$ (LP: $|H(\pi)|{=}0$).
+\eqc{\text{warping }\bx{\Omega=2\arctan\tfrac{\omega T_s}2}\quad\text{pre-warp }\bx{\bar\omega=\tfrac2{T_s}\tan\tfrac\Omega2}}
+$\Omega\approx\omega T_s$ only for small $\omega T_s$; unwarped DT cutoff lies \emph{below} the CT one. In Hz: $\bar f=\frac{f_s}\pi\tan\frac{\pi f}{f_s}$. \textbf{Procedure:} (1) $\Omega$ of \emph{every} band edge (pass + stop); (2) pre-warp each; (3) CT order \& cutoff from pre-warped values; (4) bilinear. Near $f_s/2$ warping stretches the gap $\Rightarrow$ lower order.\\
+\begin{tabularx}{\linewidth}{@{}llY@{}}
+Euler & $1{+}pT_s$ & not stable-preserving (stable iff $T_s<\frac{-2\mathrm{Re}\,p}{|p|^2}$; fails for lightly damped $p$); $j\omega\to\mathrm{Re}\,z{=}1$\\
+exact & $e^{pT_s}$ & stable, poles exact; aliased above $f_s/2$\\
+bilinear & $\frac{1+pT_s/2}{1-pT_s/2}$ & stable; $j\omega\to$ unit circle, warped
+\end{tabularx}
+High order: cascade of 2nd-order sections (rounding a full denominator moves clustered poles, may destabilize).
+\textbf{Choice:} pole-zero: notch/narrow band at known $f$; Butterworth: flat passband, low order (not if linear phase in real time); FIR: linear phase in real time.
 \end{multicols*}
 \end{document}
