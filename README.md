@@ -49,6 +49,9 @@ Signals-Systems/
 ├── ex11/
 │   ├── 11d_coding.ipynb
 │   └── 11d_coding_solutions.ipynb
+├── ex12/
+│   ├── 12d_coding.ipynb
+│   └── 12d_coding_solutions.ipynb
 ├── cheatsheet/
 │   ├── SaS_cheatsheet.tex                # LaTeX source of the exam cheat sheet
 │   └── SaS_cheatsheet.pdf                # compiled cheat sheet
@@ -72,10 +75,11 @@ Each week gets its own `exNN/` folder with the same layout. The implementation n
 | 9 | [ex09](ex09/) | Short-time Fourier transform: an `stft` checked against the hand results, a simplified song identifier (spectrogram, fingerprints from pairs of peaks, matching by votes, the time-frequency trade-off of the window length $N_w$), heart rate during exercise from a wrist PPG spectrogram (optional): pedalling line vs. heartbeat, frequency-range restriction and tracking |
 | 10 | [ex10](ex10/) | Filter specification: checking filters against passband, stopband and delay bounds over the whole band with `signal.freqz`, choosing among three candidate filters for a drone controller, forward-backward (zero-phase) filtering with `signal.lfilter`, median vs. moving average on a signal with outliers (optional) |
 | 11 | [ex11](ex11/) | FIR filter design: truncating the ideal low-pass/high-pass impulse response and checking it against a specification (shortest length, overshoot that stays at about 9 %), two filters with the same magnitude but different phase, central vs. backward difference as differentiators (accuracy vs. noise gain $\sqrt{\sum h[k]^2}$), recursive moving average and its single-precision rounding error (optional), tapering with the Hann window (optional) |
+| 12 | [ex12](ex12/) | IIR filter design: a resonator that detects one telephone keypad tone (rejecting the neighbouring tones vs. settling time, range of the pole radius $r$), a Butterworth low-pass via the bilinear transform with and without pre-warping close to $f_s/2$, Euler vs. exact vs. bilinear discretization of a resonance and the Euler stability bound (optional), spacing vs. width of neighbouring equalizer bands (optional) |
 
 ## Cheat sheet
 
-[cheatsheet/](cheatsheet/) holds my exam cheat sheet as LaTeX source and compiled PDF ([SaS_cheatsheet.pdf](cheatsheet/SaS_cheatsheet.pdf)). It's two A4 landscape pages of theory only (no worked examples), with one section per week, and currently covers weeks 1–10.
+[cheatsheet/](cheatsheet/) holds my exam cheat sheet as LaTeX source and compiled PDF ([SaS_cheatsheet.pdf](cheatsheet/SaS_cheatsheet.pdf)). It's two A4 landscape pages of theory only (no worked examples), with one section per week, and currently covers weeks 1–12.
 
 ## Setup
 
