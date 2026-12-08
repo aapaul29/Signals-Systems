@@ -1,6 +1,6 @@
 % Signals and Systems (ETH Zurich, HS26, Dr. A. Carron) -- exam cheat sheet
 % Format: A4 landscape, 4 columns, ETH-style section bars (after ZF strubma/bmicha).
-% Page 1 = front, page 2 = back. Theory only (no worked examples). Weeks 1-12 so far.
+% Page 1 = front, page 2 = back. Theory only (no worked examples). Weeks 1-13 (complete).
 \RequirePackage{fix-cm}
 \documentclass[a4paper,landscape]{article}
 \usepackage[a4paper,landscape,margin=3mm,top=2.8mm,bottom=3mm]{geometry}
@@ -50,7 +50,7 @@
 \setlength{\abovedisplayshortskip}{0.3pt}\setlength{\belowdisplayshortskip}{0.3pt}
 \setlength{\jot}{0.2pt}
 \begin{multicols*}{4}
-{\fontsize{5.2}{5.8}\selectfont Signals \& Systems, ETH HS26 $\cdot$ W1--12 $\cdot$ $u$ input, $y$ output, $s[n]$ unit step, $h$ impulse response\par}
+{\fontsize{5.2}{5.8}\selectfont Signals \& Systems, ETH HS26 $\cdot$ W1--13 $\cdot$ $u$ input, $y$ output, $s[n]$ unit step, $h$ impulse response\par}
 
 % =====================================================================
 \sect{Math Toolbox}
@@ -114,7 +114,7 @@ $h[n]$ (analysis) $\cdot$ LCCDE (real-time/DSP) $\cdot$ state space (simulation,
 $\bx{\sum_{k=0}^Na_ky[n{-}k]=\sum_{k=0}^Mb_ku[n{-}k]}$, $a_0{\ne}0$, LTI by definition, order $N$ = largest output delay. Recursion: $y[n]=\frac1{a_0}(\sum_{k=0}^Mb_ku[n{-}k]-\sum_{k=1}^Na_ky[n{-}k])$.
 \textbf{LCCDE$\to h$:} iterate with $u{=}\delta$, $y[n]{=}0$ for $n{<}0$. \warn{$y[n]-a\,y[n{-}1]$ has ratio $+a$.} \textbf{$h\to$ LCCDE:} FIR: $b_k{=}h[k]$; sum of geometric terms: via $H(z)$.
 \eqc{\bx{q[n{+}1]=Aq[n]+Bu[n],\quad y[n]=Cq[n]+Du[n]}}
-$A_{N\times N}$, $B_{N\times1}$, $C_{1\times N}$, $D$ = feedthrough (instant $u\to y$). \textbf{State} = everything from the past that still affects the future: equal $q[n]$ + equal future input $\Rightarrow$ equal future output. Dimension $N$ = order; inputs are not states; one state per stored value / energy store.\\
+$A_{N\times N}$, $B_{N\times1}$, $C_{1\times N}$, $D$ = feedthrough (instant $u\to y$). \textbf{State} = past info needed for the future; dim.\ $N$ = order (one per stored value / energy store).\\
 \textbf{SS$\to h$} ($q[0]{=}0$, $q[n]{=}A^{n-1}B$): $\bx{h=\{\up D,CB,CAB,CA^2B,\dots\}}$, $h[n]=CA^{n-1}B$ ($n{\ge}1$). \warn{$h[0]=D$, not $CB$}; $D{=}0\Rightarrow$ response 1 sample late. Initial state adds free response $CA^nq[0]$.\\
 \textbf{LCCDE$\to$SS} (companion form, $a_0{=}1$, RHS $b_0u[n]$, $q=[y[n{-}N],..,y[n{-}1]]\T$):
 $A=\begin{bsmallmatrix}0&1&0\\0&0&1\\-a_3&-a_2&-a_1\end{bsmallmatrix}$, $B=\begin{bsmallmatrix}0\\0\\b_0\end{bsmallmatrix}$ (shown $N{=}3$), $C=[-a_N\cdots-a_1]$, $D=b_0$.
@@ -130,24 +130,16 @@ $\bx{\dot q=A_cq+B_cu,\ y=C_cq+D_cu}$. Build: rows $\dot q_1{=}q_2$ (definitions
 % =====================================================================
 \sect{W4 \ Sampling \& Discretization}
 \textbf{Sampler} $S$ (CT$\to$DT): $\bx{x[n]=x(nT_s)}$, $f_s{=}\frac1{T_s}$; values between samples lost. \textbf{ZOH} $H$ (DT$\to$CT): $\bx{x(t)=x[n],\ t\in[nT_s,(n{+}1)T_s)}$, staircase (linear interpolation would be first-order hold). $S\circ H=\mathrm{id}$, $H\circ S\ne\mathrm{id}$.
-\centerline{\begin{tikzpicture}[font=\tiny,node distance=4.2mm,>={Stealth[length=1.1mm]},b/.style={draw,minimum height=2.8mm,inner sep=1pt}]
-\node[b](H){$H$};\node[b,right=of H](G){$G_c$};\node[b,right=of G](S){$S$};
-\draw[->](H.west)++(-5mm,0)--node[above]{$u[n]$}(H.west);\draw[->](H)--node[above]{$u(t)$}(G);\draw[->](G)--node[above]{$y(t)$}(S);\draw[->](S.east)--node[above]{$y[n]$}++(5mm,0);
-\node[right=6mm of S]{$G_d=S\,G_c\,H$};
-\end{tikzpicture}}
-Composition read right to left; $u[n],y[n]$ DT, $u(t),y(t)$ CT; under ZOH $u(t)$ constant per interval (no averaging of $u[n],u[n{+}1]$). Pure delay $kT_s{<}\tau{\le}(k{+}1)T_s\Rightarrow y[n]=u[n{-}k{-}1]$ (rounded up).
+
+$G_d=S\,G_c\,H$ (read right to left); $u[n],y[n]$ DT, $u(t),y(t)$ CT; under ZOH $u(t)$ constant per interval (no averaging of $u[n],u[n{+}1]$). Pure delay $kT_s{<}\tau{\le}(k{+}1)T_s\Rightarrow y[n]=u[n{-}k{-}1]$ (rounded up).
 \sub{Euler \& Exact Discretization}
 \textbf{Euler} $\dot q\approx\frac{q(t+T_s)-q(t)}{T_s}$: $\bx{A_d=I+T_sA_c,\ B_d=T_sB_c,\ C_d=C_c,\ D_d=D_c}$; output eq.\ has no derivative $\Rightarrow$ $C,D$ unchanged. Error $\mathcal O(T_s^2)$/step.
 Stable iff $|1+T_s\lambda_i(A_c)|<1$; scalar $a{<}0$: $\bx{T_s<2/|a|}$, monotone iff $T_s<1/|a|$; for $\frac1{|a|}{<}T_s{<}\frac2{|a|}$ decays with sign flips; beyond: growing alternation (stable CT model becomes unstable).\\
 \textbf{Exact (ZOH)}: input held, augment $r=[q;u]$, $\dot r=Mr$:
 $\bx{M=\begin{bsmallmatrix}A_c&B_c\\0&0\end{bsmallmatrix},\ e^{MT_s}=\begin{bsmallmatrix}A_d&B_d\\0&I\end{bsmallmatrix}}$, $A_d{=}e^{A_cT_s}$ (top-left), $B_d$ top-right ($=A_c^{-1}(A_d{-}I)B_c$), $C_d{=}C_c$, $D_d{=}D_c$.
-Scalar: $\bx{a_d=e^{aT_s},\ b_d=\frac ba(e^{aT_s}-1)}$ ($a{=}0$: $b_d=bT_s$); $M^k=\begin{bsmallmatrix}a^k&a^{k-1}b\\0&0\end{bsmallmatrix}$. Eigenvalues $\lambda\mapsto e^{\lambda T_s}$, $|e^{\lambda T_s}|=e^{\mathrm{Re}\lambda T_s}$: stability kept for every $T_s$; stable 1st order $a_d\in(0,1)$. Exact at samples, inter-sample behaviour lost. Euler = exponential series truncated after linear term.\\
-\begin{tabular}{@{}llll@{}}\toprule
-&$A_d$&$B_d$&accuracy / stability\\\midrule
-Euler & $I{+}T_sA_c$ & $T_sB_c$ & $\mathcal O(T_s^2)$; stable only for small $T_s$\\
-Exact & $e^{A_cT_s}$ & top-right of $e^{MT_s}$ & exact at samples; always kept\\\bottomrule
-\end{tabular}\\
-Fast dynamics / large $T_s$ $\Rightarrow$ exact; slow dynamics \& small $T_s$ $\Rightarrow$ Euler OK.\\
+Scalar: $\bx{a_d=e^{aT_s},\ b_d=\frac ba(e^{aT_s}-1)}$ ($a{=}0$: $b_d=bT_s$); $M^k=\begin{bsmallmatrix}a^k&a^{k-1}b\\0&0\end{bsmallmatrix}$. Eigenvalues $\lambda\mapsto e^{\lambda T_s}$, $|e^{\lambda T_s}|=e^{\mathrm{Re}\lambda T_s}$: stability kept for every $T_s$; stable 1st order $a_d\in(0,1)$. Exact at samples, inter-sample behaviour lost. Euler = exponential series truncated after linear term; Euler $=$ exact iff $M^2=0$ (scalar: $a{=}0$).\\
+
+
 $e^{At}=\sum\frac{(At)^k}{k!}$ (\emph{not} entrywise): diag $\mapsto$ diag$(e^{\lambda_it})$; nilpotent: series ends; $\begin{bsmallmatrix}\lambda&1\\0&\lambda\end{bsmallmatrix}\mapsto e^{\lambda t}\begin{bsmallmatrix}1&t\\0&1\end{bsmallmatrix}$; $\begin{bsmallmatrix}\sigma&\omega\\-\omega&\sigma\end{bsmallmatrix}\mapsto e^{\sigma t}\begin{bsmallmatrix}\cos\omega t&\sin\omega t\\-\sin\omega t&\cos\omega t\end{bsmallmatrix}$; $A{=}V\Lambda V^{-1}\Rightarrow Ve^{\Lambda t}V^{-1}$.
 Integrator $\dot q{=}u$: $(1,T_s)$; double integrator $\dot p{=}v,\dot v{=}u$: $A_d{=}\begin{bsmallmatrix}1&T_s\\0&1\end{bsmallmatrix}$, $B_d{=}\begin{bsmallmatrix}T_s^2/2\\T_s\end{bsmallmatrix}$ (Euler misses $T_s^2/2$).
 
@@ -178,7 +170,18 @@ $H=b_0z^{N-M}\frac{\prod(z-z_i)}{\prod(z-p_k)}$: zeros $\circ$ (numerator roots)
 One mode $p_k^n$ per pole, weights $c_k$ from the numerator. Conj.\ pair: $c p^n+\bar c\bar p^n=2|c|r^n\cos(\theta n{+}\angle c)$. Double pole: $(n{+}1)p^n$ (input at a pole: bounded if $|p|{<}1$). Settling to a constant $\ne$ stable (pole at 1).
 \sub{Stability \& Pole Placement}
 $\bx{\text{causal LTI stable}\iff\text{all poles }|p_k|<1}$; SS: all $|\lambda(A)|{<}1$ suffices. Zeros irrelevant; coefficients $\ne$ poles (a coefficient $>1$ says nothing). 2nd order $z^2{+}a_1z{+}a_0$ stable $\iff|a_0|{<}1,\,|a_1|{<}1{+}a_0$.
-$0{<}p{<}1$: smooth decay, never changes sign; $-1{<}p{<}0$: alternating decay; $re^{\pm j\theta}$, $r{<}1$: decaying oscillation; $|p|{=}1$: sustained (tone), $p{=}1$ constant persists (not BIBO); $|p|{>}1$: grows. \textbf{Dominant mode} = largest $|p|$ (dies last).
+$0{<}p{<}1$: smooth decay, never changes sign; $-1{<}p{<}0$: alternating decay; $re^{\pm j\theta}$, $r{<}1$: decaying oscillation; $|p|{=}1$: sustained (tone), $p{=}1$ constant persists (not BIBO); $|p|{>}1$: grows. \textbf{Dominant mode} = largest $|p|$ (dies last).\\
+\centerline{\begin{tikzpicture}[scale=0.72,font=\tiny]
+\fill[subblue] (0,0) circle (1);
+\draw[->,gray] (-1.45,0)--(1.85,0) node[right]{Re};\draw[->,gray] (0,-1.1)--(0,1.15) node[above]{Im};
+\draw[thick] (0,0) circle (1);
+\node[blue!60!black] at (-0.45,0.5) {stable};
+\foreach \x/\y/\l/\pos in {0.55/0/decay/below, -0.6/0/altern./below, 1.45/0/grows/below}{\node at (\x,\y){$\times$};\node[\pos,inner sep=1pt] at (\x,\y){\l};}
+\node at (0.45,0.45){$\times$};\node at (0.45,-0.45){$\times$};\node[right,inner sep=1pt] at (0.48,0.42){osc.\,$r^n\!\cos\theta n$};
+\node at (1,0){$\times$};\node[above right,inner sep=0.5pt] at (1.02,0.05){const};
+\node at (0.707,0.707){$\times$};\node[right,inner sep=1pt] at (0.75,0.78){tone ($r{=}1$)};
+\draw (0,0)--(0.45,0.45); \draw (0.25,0) arc (0:45:0.25); \node at (0.33,0.13){$\theta$};
+\end{tikzpicture}}
 
 $\bx{(z{-}re^{j\theta})(z{-}re^{-j\theta})=z^2{-}2r\cos\theta z{+}r^2}$ $\Rightarrow$ $y[n]=2r\cos\theta\,y[n{-}1]-r^2y[n{-}2]+u[n]$ (numerator $z^2$).
 Period $N_p$ samples: $\bx{\theta=2\pi/N_p}$; envelope $\to\varepsilon$ after $N$ samples: $\bx{r=\varepsilon^{1/N}}$; in Hz: $f=\theta f_s/2\pi$. Placement is in samples: changing $f_s$ for the same physical response changes $\theta$ and $r$ ($f_s/2$: $\theta\to2\theta$, $r\to r^2$). CT pole $\lambda$ $\leftrightarrow$ DT pole $e^{\lambda T_s}$.
@@ -188,7 +191,7 @@ Period $N_p$ samples: $\bx{\theta=2\pi/N_p}$; envelope $\to\varepsilon$ after $N
 $\Omega$ [rad/sample] = phase advance per sample; one cycle $=2\pi/\Omega$ samples; $\cos\Omega n=\mathrm{Re}\,e^{j\Omega n}$. \ $\bx{\Omega=\frac{2\pi f}{f_s}=\omega T_s,\ \ f=\frac{\Omega f_s}{2\pi}}$; $\frac{f}{f_s}$ = periods per sample. $\Omega$ alone has no Hz (needs $f_s$).\\
 $e^{j(\Omega+2\pi)n}=e^{j\Omega n}\Rightarrow$ every distinct frequency in $\bx{\Omega\in(-\pi,\pi]}$ (axis is a circle). $\Omega{=}0$ constant; $\Omega{=}\pi$: $(-1)^n$, fastest = \textbf{Nyquist frequency} $f_s/2$. \warn{Reduce $\Omega$ mod $2\pi$ into $(-\pi,\pi]$ before comparing speeds}; closest to $\pi$ is fastest.\\
 \textbf{Periodic} $\iff\bx{\Omega/2\pi=k/N\in\mathbb Q}$; period $N$ for $k/N$ irreducible (DT period is an integer, not $2\pi/\Omega$). Sum of periodic signals: period $=\mathrm{lcm}$ of periods.\\
-\textbf{Decomposition/spectrum:} $x[n]=\sum_iA_i\cos(\Omega_in{+}\phi_i)$, $A\cos(\Omega n{+}\phi)=\frac A2e^{j(\Omega n+\phi)}+\frac A2e^{-j(\Omega n+\phi)}$: two lines at $\pm\Omega_i$, magnitude $\frac{A_i}2$ each; constant $c$: one line at $0$ of height $|c|$; $A\cos\pi n$: one line at $\pi$ of height $|A|$ ($\pm\pi$ coincide).
+\textbf{Decomposition/spectrum:} $x[n]=\sum_iA_i\cos(\Omega_in{+}\phi_i)$, $A\cos(\Omega n{+}\phi)=\frac A2e^{j(\Omega n+\phi)}+\frac A2e^{-j(\Omega n+\phi)}$: lines at $\pm\Omega_i$, height $\frac{A_i}2$; constant: one line $|c|$ at 0; $A\cos\pi n$: one line $|A|$ at $\pi$.
 \sub{Aliasing, Folding, Nyquist}
 \textbf{Aliases}: $\bx{\pm f+kf_s,\ k\in\mathbb Z}$ give identical samples ($f{\pm}kf_s$ alone misses the mirror branch). Branch $f{+}kf_s$: same phase; branch $-f{+}kf_s$: opposite phase (sine $\to$ $-$sine).
 \textbf{Folding} (alias seen in $[0,\frac{f_s}2]$): (1) subtract multiples of $f_s$ into $(-\frac{f_s}2,\frac{f_s}2]$; (2) drop the sign. $\bx{f_a=|f-f_s\,\mathrm{round}(f/f_s)|}$. \warn{Fold with $f_s$, not $f_s/2$.} A frequency sweep is heard as a triangle:\\
@@ -218,7 +221,7 @@ $\angle H(\Omega)=\angle b_0+\sum\angle(e^{j\Omega}{-}z_i)-\sum\angle(e^{j\Omega
 \textbf{Zero on circle} at $\theta$: $|H(\theta)|{=}0$. \textbf{Pole near circle}: peak at its angle, closer $\Rightarrow$ higher, narrower. \textbf{Pole close to a zero}: $|H|\approx$ const away from the pair.
 \textbf{Map from a measured response:} dip to $-\infty$\,dB at $\Omega_z$ $\Rightarrow$ zero on circle at $e^{\pm j\Omega_z}$; sharp peak at $\Omega_p$ $\Rightarrow$ pole pair near circle at $re^{\pm j\Omega_p}$; zero at $1$ kills DC, at $-1$ kills Nyquist. Real coefficients $\Rightarrow$ conjugate pairs. Ratios $|H(\Omega_1)|/|H(\Omega_2)|$ cancel the unknown gain $|b_0|$; a dB difference $d$ is a ratio $10^{d/20}$.
 1st order $H=\frac{z}{z-a}=\frac1{1-ae^{-j\Omega}}$: $|H(0)|=\frac1{|1-a|}$, $|H(\pi)|=\frac1{|1+a|}$; $a{>}0$ low-pass, $a{<}0$ high-pass; $|H|^2=\frac1{1-2a\cos\Omega+a^2}$.
-Delay $z^{-k}$: $H=e^{-jk\Omega}$, $|H|=1$ (0\,dB), linear phase $-k\Omega$. First difference $1{-}z^{-1}$: $H=2\sin\frac\Omega2\,e^{j(\frac\pi2-\frac\Omega2)}$ (high-pass, $H(0){=}0$, linear phase). $1{+}z^{-1}$: $2\cos\frac\Omega2e^{-j\Omega/2}$ (low-pass, $H(\pi){=}0$). $\frac12(1{\pm}z^{-1})$ are complementary: sum $=1$ (identity), crossing at $\frac\pi2$ with $|H|=\frac1{\sqrt2}$.
+Delay $z^{-k}$: $H=e^{-jk\Omega}$, $|H|=1$ (0\,dB), linear phase $-k\Omega$. First difference $1{-}z^{-1}$: $H=2\sin\frac\Omega2\,e^{j(\frac\pi2-\frac\Omega2)}$ (high-pass, $H(0){=}0$, linear phase). $1{+}z^{-1}$: $2\cos\frac\Omega2e^{-j\Omega/2}$ (low-pass, $H(\pi){=}0$).
 \sub{Bode Plot}
 Over $\Omega\in[0,\pi]$: magnitude $\bx{20\log_{10}|H(\Omega)|}$ [dB] and phase $\angle H(\Omega)$ [rad].
 $|H|\!:\ 10\to+20$, $2\to+6$, $\sqrt2\to+3$, $1\to0$, $0.707\to-3$, $0.5\to-6$, $0.1\to-20$, $0.01\to-40$, $0\to-\infty$\,dB; $|H|=10^{\text{dB}/20}$; every $-20$\,dB divides by 10; products of factors $\Rightarrow$ dB add.
@@ -226,8 +229,7 @@ $|H|\!:\ 10\to+20$, $2\to+6$, $\sqrt2\to+3$, $1\to0$, $0.707\to-3$, $0.5\to-6$, 
 Stable LTI, $u[n]=e^{j\Omega_0n}$ for all $n$: $\bx{y[n]=H(\Omega_0)\,e^{j\Omega_0n}}$ (eigenfunction, one complex multiplication).
 Real $h$: \ $\bx{u=A\cos(\Omega_0n{+}\phi)\Rightarrow y=A\,|H(\Omega_0)|\cos(\Omega_0n{+}\phi{+}\angle H(\Omega_0))}$:
 same frequency, amplitude scaled by $|H(\Omega_0)|$ (${>}1$ amplified, ${<}1$ attenuated, $0$ removed), phase shifted by $\angle H(\Omega_0)$ (negative phase = delay of $-\angle H(\Omega_0)/\Omega_0$ samples). (uses $H(-\Omega)=H(\Omega)^*$, real $h$). Sums of sinusoids: apply per component (superposition). Constant input $c$: $y=cH(0)$.
-\textbf{Steady state vs.\ transient:} for $u=\cos(\Omega_0n)s[n]$ (switched on at $n{=}0$) and a stable system: $y[n]=\underbrace{\textstyle\sum c_kp_k^n}_{\text{transient}}+\underbrace{|H(\Omega_0)|\cos(\Omega_0n{+}\angle H(\Omega_0))}_{\text{steady state}}$, $c_k$ from initial values. Formula exact only if input applied for all $n$.
-A system that creates new frequencies (harmonics, distortion) is \emph{not} LTI; LTI systems only scale and shift each frequency.
+\textbf{Switched on} ($u=\cos(\Omega_0n)s[n]$, stable): $y$ = transient $\sum c_kp_k^n$ (decays) + steady state $|H|\cos(\Omega_0n{+}\angle H)$. New frequencies $\Rightarrow$ not LTI.
 
 % =====================================================================
 \sect{W8 \ DFS, DFT \& FFT}
@@ -269,11 +271,11 @@ Recursively down to single samples (DFT of one sample is the sample itself; 2-po
 \sub{Short-Time Fourier Transform}
 Split $x$ into windows of $N_w$ samples; window $m=0,1,2,..$ starts at sample $mH$ ($H$ = hop). STFT = DFT of each window:
 \eqc{\bx{X_m[k]=\textstyle\sum_{n=0}^{N_w-1}x[mH+n]\,e^{-j2\pi kn/N_w}},\ k=0,..,N_w{-}1}
-\textbf{Spectrogram} = image of $|X_m[k]|$ (usually dB): column $m$ = window $m$ (time axis: window position), row $k$ = bin $k$ for $k=0..\frac{N_w}2$ (frequency axis $0..f_s/2$; for real $x$ the other bins are mirrored), colour = magnitude.
+\textbf{Spectrogram} = image of $|X_m[k]|$ (usually dB): column $m$ = window $m$, row $k$ = bin $k=0..\frac{N_w}2$ ($0..f_s/2$), colour = magnitude.
 Number of columns: $\lfloor\frac{N-N_w}H\rfloor+1$; rows: $\frac{N_w}2+1$.
 \sub{Resolution \& Time-Frequency Trade-off}
 \eqc{\bx{\Delta t=\frac{N_w}{f_s},\quad\Delta f=\frac{f_s}{N_w},\quad\Delta t\cdot\Delta f=1}}
-$\Delta t$ = window duration (time resolution), $\Delta f$ = bin spacing (frequency resolution); finer details cannot be separated. The hop $H$ only sets the column density: it affects neither $\Delta t$ nor $\Delta f$. Resolution can be exchanged between the axes, never increased: no single window is sharp in both.
+Hop $H$ only sets column density (not $\Delta t,\Delta f$). Resolution can be exchanged between axes, never increased.
 Separating two tones $\delta f$ apart needs $\Delta f\le\delta f$, i.e.\ $N_w\ge f_s/\delta f$ and $\Delta t\ge1/\delta f$. \warn{A higher $f_s$ does not help: more samples, same window duration, same $\Delta f$.}\\
 \begin{tabularx}{\linewidth}{@{}lY@{}}
 long window & fine $\Delta f$, coarse $\Delta t$: steady tones, exact frequency, close lines\\
@@ -290,9 +292,9 @@ moving bands + pauses & speech (short window)\\
 constant line at 50\,Hz & power-grid interference
 \end{tabularx}
 \textbf{Procedure:} (1) $\Delta t$, $\Delta f$; (2) shapes; (3) lines that start, stop, move \emph{together} = one source; (4) equally spaced group: $f_0$ = spacing; (5) a line following no group (e.g.\ constant 50\,Hz) is another source.
-\textbf{Hop \& overlap:} $H<N_w$: each sample lies in $N_w/H$ windows (an impulse lights $N_w/H$ uniformly bright columns); $f_s/H$ DFTs per second; more columns = more computation, \emph{no} better resolution. A column describes an \emph{interval} of $N_w/f_s$ (real-time reading: the last $N_w/f_s$, on avg.\ $N_w/2f_s$ in the past), not an instant. Delay $x[n{-}n_0]$: image shifts right by $n_0/f_s$ (magnitude same).
-\textbf{Window choice from signal change:} sweep rate $r$ [Hz/s]: line width $\approx\Delta f+r\Delta t$, minimal at $\Delta t=1/\sqrt r$ (width $2\sqrt r$). Value may change by at most tolerance within one window. AM tone $(1{+}\cos2\pi f_mt)\cos2\pi f_0t$ = lines $f_0,f_0\pm f_m$: resolved only if $\Delta t\ge1/f_m$.
-\textbf{Hann taper} $w[n]=\frac12(1-\cos\frac{2\pi n}{N_w})$: much lower leakage (weak tones visible) but wider main lobe (3 bins instead of 1). Sweep above $f_s/2$ is reflected (folds) back down. $f$[Hz]$\cdot60$ = bpm.
+\textbf{Hop \& overlap:} $H<N_w$: each sample lies in $N_w/H$ windows; $f_s/H$ DFTs per second; more columns = more computation, \emph{no} better resolution. A column describes an \emph{interval} of $N_w/f_s$ (real-time reading: the last $N_w/f_s$, on avg.\ $N_w/2f_s$ in the past), not an instant. Delay $x[n{-}n_0]$: image shifts right by $n_0/f_s$ (magnitude same).
+\textbf{Window choice from signal change:} sweep rate $r$ [Hz/s]: line width $\approx\Delta f+r\Delta t$, minimal at $\Delta t=1/\sqrt r$ (width $2\sqrt r$).
+\textbf{Hann taper}: much lower leakage, wider main lobe (3 bins). $f$[Hz]$\cdot60$ = bpm.
 
 
 \sect{W10 \ Filter Specification}
@@ -307,7 +309,7 @@ Even, $\ne0$ for infinitely many $n<0$ $\Rightarrow$ \textbf{non-causal} \& infi
 \eqc{\bx{|H(\Omega)|\le\delta_s,\ \Omega_s\le\Omega\le\pi}}
 Transition band $\Omega_p<\Omega<\Omega_s$: \emph{no} requirement (cutoff $\Omega_c$: $|H|=1/\sqrt2=-3$\,dB, a point inside it). Band edges belong to the bands. Each pass/stopband has its own edges \& tolerances. Wider transition band = easier filter, shorter delay. Gain $G$ on a band: $G(1-\delta)\le|H|\le G(1+\delta)$ (equalizer, hearing aid).
 Place edges: $\Omega_p\ge$ highest kept component, $\Omega_s\le$ lowest removed one; $\delta_s=$ (allowed residual)/(amplitude).
-\textbf{dB:} $20\log_{10}|H|$ (\warn{not $10\log$}); $|H|=10^{\text{dB}/20}$. $\pm0.5$\,dB $=0.944..1.059$; $1.05=+0.42$, $0.95=-0.45$; $0.1=-20$, $0.01=-40$, $0.02=-34$\,dB; $\times4=+12$\,dB.
+\textbf{dB:} $20\log_{10}|H|$ (\warn{not $10\log$}); $|H|=10^{\text{dB}/20}$. $\pm0.5$\,dB $=0.944..1.059$; $0.02=-34$\,dB (rest: W7).
 \textbf{Series} $H=H_1H_2$: magnitudes \emph{multiply} (dB add), delays add. Pass$\cdot$pass: $(1{-}\delta_1)(1{-}\delta_2)..(1{+}\delta_1)(1{+}\delta_2)$; stop$\cdot$pass: $\delta_s(1+\delta_p)$.
 \textbf{Checking a filter:} check \emph{every} line (passband, stopband, phase, delay); evaluate $|H|$ over the whole band, \warn{not only at edges} ($|H|$ need not be monotonic: zeros, ripples).
 \sub{Phase \& Latency}
@@ -330,7 +332,7 @@ $y[n]=\mathrm{median}\{u[n{-}1],u[n],u[n{+}1]\}$: removes isolated outliers (ave
 Taps = impulse response; $\sum|h|$ finite $\Rightarrow$ \textbf{always BIBO stable} (any tap size/sign; no feedback). All poles at $z=0$. Finite memory: step response reaches $H(0)=\sum h$ after $N{-}1$ samples. $H(0)=\sum_kh[k]$, $H(\pi)=\sum_k(-1)^kh[k]$.
 \sub{Moving Average}
 $b_k=\frac1N$: \bx{H(\Omega)=\frac1N\frac{1-e^{-j\Omega N}}{1-e^{-j\Omega}}=\frac{\sin(N\Omega/2)}{N\sin(\Omega/2)}e^{-j\Omega\frac{N-1}2}}
-\textbf{Zeros} at \bx{\Omega=\frac{2\pi k}N,\ f=\frac{kf_s}N,\ k=1..N{-}1} (window holds whole periods $\to$ average 0); $H(0)=1$. Removes a disturbance with period $N$ samples (+ its harmonics), e.g.\ $N=f_s/50$ kills 50\,Hz hum. Slow roll-off (first zero at $f_s/N$): lowers \& widens sharp peaks. Use for slow signals. Linear phase, $d=\frac{N-1}2$. Periodic pattern of exactly $N$ samples $\to$ output = its mean (const.). Two MA in series: $h$ convolve (triangle, e.g.\ $\frac1{16}\{1,2,3,4,3,2,1\}$), $|H|=|H_N|^2$, double zeros, lower sidelobes, flatter near 0. Recursive form $y[n]=y[n{-}1]+\frac1N(u[n]-u[n{-}N])$: still FIR (pole $z{=}1$ cancelled by zero), but rounding errors accumulate.
+\textbf{Zeros} at \bx{\Omega=\frac{2\pi k}N,\ f=\frac{kf_s}N,\ k=1..N{-}1} (window holds whole periods $\to$ average 0); $H(0)=1$. Removes a disturbance with period $N$ samples (+ its harmonics), e.g.\ $N=f_s/50$ kills 50\,Hz hum. Slow roll-off (first zero at $f_s/N$): lowers \& widens sharp peaks. Use for slow signals. Linear phase, $d=\frac{N-1}2$. Periodic pattern of exactly $N$ samples $\to$ output = its mean (const.). Two MA in series: triangle taps, $|H_N|^2$, lower sidelobes.
 \sub{Design by Truncation (window method)}
 (1) ideal $h_d[n]$ of the shape; (2) length \bx{N=2M{+}1\approx0.9f_s/\Delta f} ($\Delta f$: gain 0.9$\to$0.1); (3) keep $|n|\le M$; (4) delay: \bx{h[k]=h_d[k-M]}, $k=0..N{-}1$ (causal, delay $M$); (5) check every spec line.
 \begin{tabularx}{\linewidth}{@{}lY@{}}
@@ -339,7 +341,7 @@ HP $|\Omega|{>}\Omega_1$ & $\delta[n]-h_{LP,\Omega_1}[n]$ \ (DTFT of $\delta$ = 
 BP $\Omega_1{<}|\Omega|{<}\Omega_2$ & $h_{LP,\Omega_2}[n]-h_{LP,\Omega_1}[n]$\\
 BS & $\delta[n]-h_{BP}[n]$
 \end{tabularx}
-\textbf{Transition width} $\Delta f\approx0.9f_s/N$ ($\Delta\Omega=2\pi\Delta f/f_s$): doubling $N$ halves it; raising $f_s$ (same $N$) widens it in Hz. Transition centred on $f_c$: $|H|\approx0.9$ / $0.1$ at $f_c\mp0.45f_s/N$ $\Rightarrow$ put $f_c$ in the \emph{middle} of the gap; the \emph{narrowest} gap sets $N$. \textbf{Gibbs:} overshoot $\approx9\%$ of the jump (7--11\%) \emph{for every} $N$, at $f_c\mp f_s/N$ ($|H|\approx1.09$ / $0.09$) $\Rightarrow$ fails tol.\ ${<}9\%$; large $N$ moves it into the transition band (band edges then see smaller ripple). Truncation error decays only $\sim1/N$ ($h_d\sim1/n$). Use odd $N$; zero end taps (e.g.\ $h_d[\pm2]{=}0$ for $\Omega_c{=}\frac\pi2$) only add delay. \textbf{Taper} (e.g.\ Hann $w[n]=\frac12(1+\cos\frac{\pi n}{M+1})$, $h=w\,h_d$): overshoot $\to\approx0.7\%$, but transition $\approx2\times$ wider.
+\textbf{Transition width} $\Delta f\approx0.9f_s/N$ ($\Delta\Omega=2\pi\Delta f/f_s$): doubling $N$ halves it; raising $f_s$ (same $N$) widens it in Hz. Transition centred on $f_c$: $|H|\approx0.9$ / $0.1$ at $f_c\mp0.45f_s/N$ $\Rightarrow$ put $f_c$ in the \emph{middle} of the gap; the \emph{narrowest} gap sets $N$. \textbf{Gibbs:} overshoot $\approx9\%$ of the jump (7--11\%) \emph{for every} $N$, at $f_c\mp f_s/N$ ($|H|\approx1.09$ / $0.09$) $\Rightarrow$ fails tol.\ ${<}9\%$; large $N$ moves it into the transition band (band edges then see smaller ripple). Use odd $N$. \textbf{Taper} (e.g.\ Hann $w[n]=\frac12(1+\cos\frac{\pi n}{M+1})$, $h=w\,h_d$): overshoot $\to\approx0.7\%$, but transition $\approx2\times$ wider.
 \sub{Linear Phase \& Delay}
 Symmetric $h[k]=h[N{-}1{-}k]$: \bx{H(\Omega)=A(\Omega)e^{-j\Omega\frac{N-1}2}}, $A$ real (sign flips: $\pi$ jumps) $\Rightarrow$ delay \bx{\frac{N-1}2\text{ samples}=\frac{N-1}{2f_s}\text{ s}}, no phase distortion. Antisymmetric $h[k]=-h[N{-}1{-}k]$: same delay $+$ const.\ $\frac\pi2$. E.g.\ $\{a,b,a\}$: $H=e^{-j\Omega}(b+2a\cos\Omega)$. Truncated $h_d$ is even $\Rightarrow$ symmetric after delay.
 \begin{tabularx}{\linewidth}{@{}llY@{}}
@@ -349,18 +351,18 @@ antisym., $N$ odd & $\{1,0,{-}1\}$ & zeros at $0,\pi$: BP only\\
 antisym., $N$ even & $\{1,{-}1\}$ & zero at $0$: no LP
 \end{tabularx}
 \eqc{\bx{\tau\,\Delta f\approx0.45}\ (\tau=\tfrac{N-1}{2f_s}):\text{ narrow transition}\Rightarrow\text{long delay}}
-$\tau\approx0.45/\Delta f$ is independent of $f_s$ (lower $f_s$, splitting into a cascade or a faster CPU do not reduce it). Same $|H|$ without symmetry (big taps first) can respond earlier, but distorts. Real time: causal, $\tau\le$ latency. Offline: centred taps $n=-M..M$ (no delay): zero phase, needs $u[n{+}1..n{+}M]$ (same number of samples; first/last $M$ outputs need data outside the record; blockwise during recording: latency $M$ again).
-\textbf{Differentiators} ($H(0)=0$; ideal $j\Omega/T$): central $\frac{u[n]-u[n-2]}{2T}$: $H=\frac jTe^{-j\Omega}\sin\Omega$ (antisym.\ odd: zeros at $0,\pi$ $\Rightarrow$ suppresses noise near $f_s/2$; delay 1; amplitude factor $\frac{\sin\Omega_0}{\Omega_0}$). Backward $\frac{u[n]-u[n-1]}T$: $|H|=\frac2T|\sin\frac\Omega2|$, delay $\frac12$, amplifies HF noise.
+$\tau\approx0.45/\Delta f$, independent of $f_s$. Real time: causal, $\tau\le$ latency. Offline: centred taps $n=-M..M$ (no delay): zero phase, needs $u[n{+}1..n{+}M]$ (same number of samples; first/last $M$ outputs need data outside the record; blockwise during recording: latency $M$ again).
+\textbf{Differentiators} ($H(0)=0$; ideal $j\Omega/T$): central $\frac{u[n]-u[n-2]}{2T}$: $H=\frac jTe^{-j\Omega}\sin\Omega$ (zeros at $0,\pi$: less noise). Backward $\frac{u[n]-u[n-1]}T$: $|H|=\frac2T|\sin\frac\Omega2|$, amplifies HF noise.
 Else IIR (W12): fewer coeff., shorter delay, no linear phase.
 
 \sect{W12 \ IIR Filter Design}
-Pole $p\ne0$ $\Rightarrow$ term $p^n$ in $h[n]$: infinite length. Stability: judge \emph{poles}, not coefficients (pair: $r^2=a_2$, last denominator coeff.). Causal IIR: \warn{never linear phase} (offline fwd--bwd: zero phase). Far fewer coeff.\ (order $n$: $2n{+}1$) and shorter delay than FIR.
+Stability: judge \emph{poles}, not coefficients (pair: $r^2=a_2$, last denominator coeff.). Causal IIR: \warn{never linear phase} (offline fwd--bwd: zero phase). Far fewer coeff.\ (order $n$: $2n{+}1$) and shorter delay than FIR.
 \sub{Pole-Zero Placement}
 \textbf{Notch} at $\Omega_0$: zeros $e^{\pm j\Omega_0}$, poles $re^{\pm j\Omega_0}$:
 \eqc{\bx{H(z)=\frac{1-2\cos\Omega_0z^{-1}+z^{-2}}{1-2r\cos\Omega_0z^{-1}+r^2z^{-2}}}}
 \textbf{Radius $r$ sets:} stability ($r{<}1$); width $\approx(1{-}r)f_s/\pi$ Hz ($-3$\,dB at $\Omega_0\pm(1{-}r)$); settling to 1\%: $\frac{\ln0.01}{\ln r}\approx\frac{4.61}{1-r}$ samples. \bx{\text{width[Hz]}\cdot\text{settling[s]}\approx1.5}: narrow $\Rightarrow$ slow ringing.
 \textbf{Resonator} (BP): poles $re^{\pm j\Omega_0}$, zeros $z{=}\pm1$: $H=b_0\frac{1-z^{-2}}{1-2r\cos\Omega_0z^{-1}+r^2z^{-2}}$, $|H(\Omega_0)|\approx\frac{b_0}{1-r}$ ($b_0{=}1{-}r$ for gain 1); at $\Omega_0{+}\delta$: rel.\ $\frac{1-r}{\sqrt{(1-r)^2+\delta^2}}$.
-\textbf{Equalizer band} (gain $G$ at $\Omega_0$): zeros $r_ze^{\pm j\Omega_0}$, poles $r_pe^{\pm j\Omega_0}$, $G\approx\frac{1-r_z}{1-r_p}$, $r_z=1-G(1{-}r_p)$: change $G$ by moving zeros only. Boost: pole nearer circle; cut: zero nearer; width from the element nearest the circle. Stable for every $G$ (zeros irrelevant); $G{=}0$: notch. Sections in series: $|H|$ multiply.
+\textbf{Equalizer band} (gain $G$ at $\Omega_0$): zeros $r_ze^{\pm j\Omega_0}$, poles $r_pe^{\pm j\Omega_0}$, $G\approx\frac{1-r_z}{1-r_p}$, $r_z=1-G(1{-}r_p)$: change $G$ by moving zeros only. Width from element nearest circle; stable for every $G$; $G{=}0$: notch; sections in series multiply.
 \sub{Butterworth Low-Pass (CT)}
 \eqc{\bx{|H(j\omega)|^2=\frac1{1+(\omega/\omega_c)^{2n}}}}
 Maximally flat, no ripple, $|H(j\omega_c)|=\frac1{\sqrt2}$ ($-3$\,dB) for every $n$; $-20n$\,dB/decade (at $10\omega_c$: $-20n$\,dB); nonlinear phase ($-n\frac\pi4$ at $\omega_c$, $\to-n\frac\pi2$). $H(s)H(-s)=\frac1{1+(-s^2/\omega_c^2)^n}$ (= $|H|^2$ on $s{=}j\omega$): $2n$ poles on $|s|=\omega_c$, spaced $\frac\pi n$; $H(s)$ takes the $n$ in the LHP:
@@ -373,13 +375,20 @@ $n{=}1$: $\frac1{s+1}$; $n{=}2$: $\frac1{s^2+\sqrt2s+1}$ (for $\omega_c{=}1$). \
 $z=e^{sT_s}=\frac{e^{sT_s/2}}{e^{-sT_s/2}}\approx\frac{1+sT_s/2}{1-sT_s/2}$ \ $\Leftrightarrow$ \bx{s=\frac2{T_s}\frac{z-1}{z+1}} (= trapezoidal rule for $\frac1s$).
 LHP $\to$ inside unit circle: \textbf{stable for every $T_s$}; $j\omega$-axis $\to$ unit circle ($\omega{=}0\to z{=}1$, $\frac2{T_s}\to j$, $\infty\to-1$); order unchanged; zeros at $s{=}\infty$ $\to$ $z{=}-1$ (LP: $|H(\pi)|{=}0$).
 \eqc{\text{warping }\bx{\Omega=2\arctan\tfrac{\omega T_s}2}\quad\text{pre-warp }\bx{\bar\omega=\tfrac2{T_s}\tan\tfrac\Omega2}}
-$\Omega\approx\omega T_s$ only for small $\omega T_s$; unwarped DT cutoff lies \emph{below} the CT one. In Hz: $\bar f=\frac{f_s}\pi\tan\frac{\pi f}{f_s}$. \textbf{Procedure:} (1) $\Omega$ of \emph{every} band edge (pass + stop); (2) pre-warp each; (3) CT order \& cutoff from pre-warped values; (4) bilinear. Near $f_s/2$ warping stretches the gap $\Rightarrow$ lower order.\\
+Unwarped DT cutoff lies \emph{below} the CT one. In Hz: $\bar f=\frac{f_s}\pi\tan\frac{\pi f}{f_s}$. \textbf{Procedure:} (1) $\Omega$ of \emph{every} band edge (pass + stop); (2) pre-warp each; (3) CT order \& cutoff from pre-warped values; (4) bilinear.\\
 \begin{tabularx}{\linewidth}{@{}llY@{}}
 Euler & $1{+}pT_s$ & not stable-preserving (stable iff $T_s<\frac{-2\mathrm{Re}\,p}{|p|^2}$; fails for lightly damped $p$); $j\omega\to\mathrm{Re}\,z{=}1$\\
 exact & $e^{pT_s}$ & stable, poles exact; aliased above $f_s/2$\\
 bilinear & $\frac{1+pT_s/2}{1-pT_s/2}$ & stable; $j\omega\to$ unit circle, warped
 \end{tabularx}
-High order: cascade of 2nd-order sections (rounding a full denominator moves clustered poles, may destabilize).
-\textbf{Choice:} pole-zero: notch/narrow band at known $f$; Butterworth: flat passband, low order (not if linear phase in real time); FIR: linear phase in real time.
+High order: cascade of 2nd-order sections (rounding moves clustered poles).
+\textbf{FIR or IIR} (W13): offline $\to$ zero phase (centred FIR or fwd--bwd, any method); real time + linear phase $\to$ symmetric FIR if $\frac{N-1}2$ fits the delay budget, else relax (wider transition) or accept nonlinear phase; otherwise IIR (pole-zero: notch; Butterworth: flat passband).
+
+\sect{Exam Patterns (old exams 2014--19)}
+\textbf{Design FIR with given gains $H(\Omega_i)$} (keep/remove listed sinusoids): per removed $\pm\Omega_i$ a factor $z^2-2\cos\Omega_i\,z+1$ ($\Omega{=}0$: $z{-}1$; $\pi$: $z{+}1$); scale by $K$ for a kept gain; more prescribed gains $\Rightarrow$ extra factor $(\alpha+\beta z^{-1}+..)$, one unknown per condition (complex cond.\ at $\Omega\in(0,\pi)$ = 2 real); $\times z^{-N}$ for causality; FIR $\Rightarrow$ stable. E.g.\ remove $\pi,\pm\frac\pi3$, keep DC: $H=\frac12(1+z^{-3})$.
+\textbf{Identify $H$ from measurements} ($H(\Omega_i)$ from output sinusoid after transient, or $Y[k]/U[k]$ for periodic signals): $H(\Omega)\big(1+\sum a_ke^{-jk\Omega}\big)=\sum b_ke^{-jk\Omega}$ is linear in $a,b$: 2 real eq.\ per $\Omega\in(0,\pi)$, 1 at $\Omega=0,\pi$; need \#eq $\ge$ \#unknowns. $H(1)=\frac{\sum b}{1+\sum a}$ (DC, $=y[\infty]$ for step), $H(-1)$ alternating.
+\textbf{LTI consistent with $u\to y$?} $y$ may contain only the frequencies of $u$ (periodic: same period); $e^{j\Omega_0n}$ fixes only $H(\Omega_0)$ (not unique); impulse / one-sided signals fix $H$ uniquely; new frequencies or other period $\Rightarrow$ no LTI system.
+\textbf{Feedback} $u=K(r-y)$: $W=\frac{KH}{1+KH}$, poles = roots of $1{+}KH$ numerator. LP$\cdot$HP $\to$ BP, LP${+}$HP $\to$ BS. $H(z^{-1})\leftrightarrow h[-n]$: same $|H|$, phase negated. \textbf{All-pass} ($|H|{\equiv}1$): pole $a$ with zero $1/\bar a$, e.g.\ $\frac{z^{-1}-\bar a}{1-az^{-1}}$. Min.\ delays of causal realization = order (FIR length $L$: $L{-}1$). $|a|{>}1$ recursion: stable only run anti-causally. DTFT Parseval: $\sum|x|^2=\frac1{2\pi}\int_{-\pi}^{\pi}|X|^2d\Omega$.
+
 \end{multicols*}
 \end{document}
